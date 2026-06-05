@@ -1,0 +1,145 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #f7f7f7;
+  font-family: Arial, sans-serif;
+  color: #222;
+}
+
+.page {
+  min-height: 100vh;
+  padding: 32px 16px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.chatContainer {
+  width: 100%;
+  max-width: 640px;
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.chatHeader {
+  margin-bottom: 16px;
+}
+
+.chatHeader h1 {
+  margin: 0;
+  font-size: 22px;
+}
+
+.chatHeader p {
+  margin: 6px 0 0;
+  font-size: 14px;
+  color: #666;
+}
+
+.statusBadge {
+  display: inline-block;
+  margin-top: 10px;
+  font-size: 13px;
+  color: #555;
+}
+
+.loginBox,
+.inputBox {
+  display: flex;
+  gap: 8px;
+}
+
+input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+button {
+  padding: 10px 14px;
+  border: 1px solid #222;
+  border-radius: 6px;
+  background: #222;
+  color: #fff;
+  cursor: pointer;
+}
+
+.leaveButton {
+  background: #fff;
+  color: #222;
+}
+
+.guideBox {
+  margin-bottom: 10px;
+  font-size: 13px;
+  color: #666;
+}
+
+.chatBox {
+  height: 380px;
+  padding: 12px;
+  margin-bottom: 12px;
+  overflow-y: auto;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background: #fafafa;
+}
+
+.message {
+  margin-bottom: 8px;
+  padding: 8px 10px;
+  width: fit-content;
+  max-width: 85%;
+  border-radius: 8px;
+  background: #fff;
+  border: 1px solid #eee;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.systemMessage {
+  width: 100%;
+  max-width: 100%;
+  text-align: center;
+  background: transparent;
+  border: none;
+  color: #777;
+  font-size: 13px;
+}
+
+.myMessage {
+  margin-left: auto;
+  background: #e8f0fe;
+  border-color: #d2e3fc;
+}
+
+.whisperMessage {
+  background: #fff8dc;
+  border-color: #f1e4a4;
+}
+
+@media (max-width: 640px) {
+  .page {
+    padding: 12px;
+  }
+
+  .chatContainer {
+    padding: 16px;
+  }
+
+  .inputBox {
+    flex-direction: column;
+  }
+
+  button {
+    width: 100%;
+  }
+}

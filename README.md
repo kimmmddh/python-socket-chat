@@ -1,96 +1,53 @@
 # Python Socket Chat
 
-## 프로젝트 소개
+Python Socket과 WebSocket을 활용해 구현한 실시간 채팅 프로젝트입니다.
 
-Python Socket 프로그래밍을 활용하여 구현한 실시간 채팅 프로그램입니다.
-
-서버는 여러 사용자의 동시 접속을 처리하며, 전체 채팅(Broadcast)과 특정 사용자에게만 메시지를 전송하는 귓속말(Whisper) 기능을 제공합니다.
-
-클라이언트는 Tkinter 기반 GUI로 구현하여 사용자가 채팅을 쉽게 사용할 수 있도록 구성하였습니다.
-
----
-
-## 개발 환경
-
-### Language
-
-* Python 3
-
-### Library
-
-* socket
-* socketserver
-* threading
-* tkinter
-
----
+처음에는 Python `socketserver`와 Tkinter를 사용하여 데스크톱 채팅 클라이언트를 구현하였고, 이후 React + TypeScript 기반 웹 클라이언트를 추가하여 브라우저에서도 채팅을 사용할 수 있도록 확장하였습니다.
 
 ## 주요 기능
 
-### 1. 사용자 접속
-
 * 닉네임 입력 후 채팅방 입장
-* 중복 닉네임 방지
+* 여러 사용자 동시 접속
+* 전체 채팅(Broadcast)
+* 귓속말(Whisper) 기능
+* 입장 및 퇴장 알림
+* Tkinter 기반 데스크톱 클라이언트
+* React + TypeScript 기반 웹 클라이언트
 
-### 2. 전체 채팅
+## 기술 스택
 
-* 모든 접속자에게 메시지 전송
+### Backend
 
-예시
+* Python
+* socket
+* socketserver
+* websockets
+* threading
 
-user1:
-안녕하세요
+### Frontend
 
-출력
+* React
+* TypeScript
+* Vite
+* CSS
 
-[user1] 안녕하세요
+## 실행 화면
 
-### 3. 귓속말 기능
+### 채팅 화면
 
-특정 사용자에게만 메시지를 전송할 수 있습니다.
-
-사용 예시
-
-/w user2 안녕하세요
-
-출력
-
-[귓속말] user1: 안녕하세요
-
-### 4. 입장 및 퇴장 알림
-
-사용자가 입장하거나 퇴장하면 모든 사용자에게 시스템 메시지가 전송됩니다.
-
-예시
-
-[시스템] user1님이 입장했습니다.
-[시스템] user1님이 퇴장했습니다.
-
----
-
-## 프로젝트 구조
-
-```text
-python-socket-chat
-├── README.md
-├── .gitignore
-├── server
-│   └── chat_server.py
-└── client
-    └── chat_client.py
-```
-
----
+![채팅 화면](assets/img.png)
 
 ## 실행 방법
 
-### 서버 실행
+### 1. Tkinter 버전 실행
+
+서버 실행
 
 ```bash
 python server/chat_server.py
 ```
 
-### 클라이언트 실행
+클라이언트 실행
 
 ```bash
 python client/chat_client.py
@@ -98,22 +55,56 @@ python client/chat_client.py
 
 여러 명의 사용자를 테스트하려면 클라이언트를 여러 개 실행하면 됩니다.
 
----
+### 2. React WebSocket 버전 실행
 
-## 학습 내용
+WebSocket 라이브러리 설치
 
-* TCP Socket 통신
-* Client / Server 구조
-* 멀티스레드 기반 서버 처리
-* Dictionary를 활용한 사용자 관리
-* Broadcast 및 Whisper 기능 구현
-* Tkinter GUI 프로그래밍
+```bash
+pip install websockets
+```
 
----
+WebSocket 서버 실행
 
-## 개선 예정
+```bash
+python server/websocket_server.py
+```
 
-* 채팅 로그 저장 기능
-* 파일 전송 기능
-* React 기반 웹 클라이언트 구현
-* WebSocket 기반 구조로 리팩토링
+React 클라이언트 실행
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+브라우저 접속
+
+```text
+http://localhost:5173
+```
+
+## 귓속말 사용법
+
+채팅 입력창에 아래 형식으로 입력합니다.
+
+```text
+/w 사용자닉네임 메시지
+```
+
+예시
+
+```text
+/w user2 안녕하세요
+```
+
+보낸 사람 화면
+
+```text
+[나 → user2] 안녕하세요
+```
+
+받는 사람 화면
+
+```text
+[귓속말] user1: 안녕하세요
+```
